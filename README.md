@@ -7,7 +7,9 @@
 <p align="center">A tiny, lightweight text editor for Windows.</p>
 
 <p align="center">
-  <a href="Output/m-Setup.exe"><b>Download m! for Windows</b></a>
+  <a href="Output/m-Setup.exe">
+    <img src="https://img.shields.io/badge/Download-Pictus%20V2%20for%20Windows-2ea44f?style=for-the-badge&logo=windows" alt="Download m! Installer for Windows">
+  </a>
 </p>
 
 ## Features
