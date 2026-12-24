@@ -6,6 +6,10 @@
 
 <p align="center">A tiny, lightweight text editor for Windows.</p>
 
+<p align="center">
+  <a href="Output/m-Setup.exe"><b>Download m! for Windows</b></a>
+</p>
+
 ## Features
 
 - Clean, distraction-free interface
