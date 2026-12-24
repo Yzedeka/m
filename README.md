@@ -50,6 +50,6 @@
 
 ## License
 
-Licensed under the GNU General Public License v2. See [COPYING-LICENSE.txt](COPYING-LICENSE.txt).
+Licensed under the GNU General Public License v2. See [LICENSE](LICENSE).
 
 Some code based on metapad by Alexander Davidson.
