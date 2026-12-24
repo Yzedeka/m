@@ -941,7 +941,7 @@ static void ShowAbout(void)
     MessageBoxA(g_hwnd,
                 "m!\n\n"
                 "A simple, lightweight text editor.\n\n"
-                "Based on metapad by Alexander Davidson.\n"
+                "Some code based on metapad by Alexander Davidson.\n"
                 "Licensed under the GNU General Public License v2.",
                 "About m!", MB_OK | MB_ICONINFORMATION);
 }

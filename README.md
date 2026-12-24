@@ -50,4 +50,4 @@
 
 Licensed under the GNU General Public License v2. See [COPYING-LICENSE.txt](COPYING-LICENSE.txt).
 
-Based on metapad by Alexander Davidson.
+Some code based on metapad by Alexander Davidson.
