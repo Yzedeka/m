@@ -39,6 +39,7 @@
 | `Ctrl+S` | Save |
 | `Ctrl+Shift+S` | Save As |
 | `Ctrl+Z` | Undo |
+| `Ctrl+Backspace` | Delete previous word |
 | `Ctrl+X` / `Ctrl+C` / `Ctrl+V` | Cut / Copy / Paste |
 | `Ctrl+A` | Select All |
 | `Ctrl+F` | Find |

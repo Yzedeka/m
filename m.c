@@ -837,6 +837,68 @@ static void StartFind(BOOL replace)
 /* Edit control subclass                                                     */
 /* ------------------------------------------------------------------------- */
 
+static void DeletePreviousWord(HWND hwnd)
+{
+    DWORD selStart = 0, selEnd = 0;
+    int caret, line, lineStart, lineLen, pos, i, copied;
+    char *buf;
+
+    SendMessageA(hwnd, EM_GETSEL, (WPARAM)&selStart, (LPARAM)&selEnd);
+    if (selStart != selEnd) {
+        SendMessageA(hwnd, EM_REPLACESEL, TRUE, (LPARAM)"");
+        return;
+    }
+
+    caret = (int)selEnd;
+    if (caret <= 0)
+        return;
+
+    line = (int)SendMessageA(hwnd, EM_LINEFROMCHAR, (WPARAM)caret, 0);
+    lineStart = (int)SendMessageA(hwnd, EM_LINEINDEX, (WPARAM)line, 0);
+    if (lineStart < 0)
+        lineStart = 0;
+
+    pos = caret - lineStart;
+    if (pos <= 0) {
+        int start = (caret >= 2) ? caret - 2 : 0;
+        SendMessageA(hwnd, EM_SETSEL, (WPARAM)start, (LPARAM)caret);
+        SendMessageA(hwnd, EM_REPLACESEL, TRUE, (LPARAM)"");
+        return;
+    }
+
+    lineLen = (int)SendMessageA(hwnd, EM_LINELENGTH, (WPARAM)caret, 0);
+    if (lineLen <= 0)
+        return;
+
+    buf = (char *)GlobalAlloc(GPTR, (DWORD)lineLen + 2);
+    if (!buf)
+        return;
+
+    *((LPWORD)buf) = (WORD)(lineLen + 1);
+    copied = (int)SendMessageA(hwnd, EM_GETLINE, (WPARAM)line, (LPARAM)buf);
+    if (copied < 0)
+        copied = 0;
+    if (copied > lineLen)
+        copied = lineLen;
+    buf[copied] = '\0';
+    if (pos > copied)
+        pos = copied;
+
+    i = pos;
+    while (i > 0 && (buf[i - 1] == ' ' || buf[i - 1] == '\t'))
+        --i;
+    while (i > 0 && buf[i - 1] != ' ' && buf[i - 1] != '\t')
+        --i;
+
+    GlobalFree((HGLOBAL)buf);
+
+    if (i == pos)
+        return;
+
+    SendMessageA(hwnd, EM_SETSEL, (WPARAM)(lineStart + i), (LPARAM)(lineStart + pos));
+    SendMessageA(hwnd, EM_REPLACESEL, TRUE, (LPARAM)"");
+}
+
 static LRESULT CALLBACK EditProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
     switch (msg) {
@@ -849,6 +911,10 @@ static LRESULT CALLBACK EditProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPar
 
     case WM_KEYDOWN:
         if (GetKeyState(VK_CONTROL) & 0x8000) {
+            if (wParam == VK_BACK) {
+                DeletePreviousWord(hwnd);
+                return 0;
+            }
             if (wParam == VK_OEM_PLUS || wParam == VK_ADD) {
                 SendMessageA(g_hwnd, WM_COMMAND, MAKEWPARAM(ID_VIEW_ZOOM_IN, 0), 0);
                 return 0;
@@ -862,6 +928,13 @@ static LRESULT CALLBACK EditProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPar
                 return 0;
             }
         }
+        break;
+
+    case WM_CHAR:
+        if (wParam == 0x7F)
+            return 0;
+        if (wParam == '\b' && (GetKeyState(VK_CONTROL) & 0x8000))
+            return 0;
         break;
 
     case WM_RBUTTONUP: {
